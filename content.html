@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>TMD - The Science</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css"> 
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="images/team-logo.png" alt="Team Logo" class="nav-logo">
+    <h2 class="nav-title">TMD — Seismic Protection</h2>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#simulations">Simulations</a></li>
+    <li><a href="#sensitivity">Sensitivity</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1 class="hero-title">Tuned Mass Dampers</h1>
+  <p class="hero-subtitle">An Analytical and Numerical Study on Reducing Seismic Effects of Earthquakes</p>
+  <a href="#problem" class="enter-button">Begin Exploring</a>
+</div>
+
+        <section id="problem" class="content-section">
+        <div class="section-inner">    
+            <h2 class="section-title">Problem Definition</h2>
+            <p class="section-text">
+                Earthquakes pose of the most devastating threats to tall structures. 
+                When seismic waves match a building's natural frequency, resonsance
+                occurs - amplifying oscillations and risking catastrophic collapse. 
+                The 2023 Kahramanmaras earthquake in Turkey, which claimed the life 
+                of Ghanaian footballer Christian Atsu, demonstrated this danger 
+                tragically. The Ronesans Rezidans building failed due to resonance, 
+                poor ductility, and a weak ground floor — killing hundreds of residents.
+            </p>
+            <p class="section-text">
+                A Tuned Mass Damper is a massive steel block suspended inside the top floors of a tall building using spring systems. It is tuned to the natural frequency of the building. When an earthquake causes the structure to sway, the inertia of the damper causes it to move out of phase with the building — effectively pushing it back to equilibrium and dissipating kinetic energy as heat.
+            </p>
+            <h3 class="sim-title">What is a Tuned Mass Damper?</h3>
+<p class="section-text">A Tuned Mass Damper is a massive steel block suspended inside the top floors of a tall building using spring systems. It is tuned to the natural frequency of the building. When an earthquake strikes, the TMD moves out of phase with the structure — pushing it back to equilibrium and dissipating kinetic energy as heat through its spring dampers.</p>
+
+<h3 class="sim-title">Real World Impact</h3>
+<p class="section-text">The 2023 Kahramanmaras earthquake in Turkey measured Mw 7.8 and ruptured over 450km of fault lines. The Ronesans Rezidans building collapsed due to resonance, a weak ground floor, and lack of ductile steel detailing. Over 90 million metric tons of debris was generated, releasing toxic asbestos and heavy metals. Had the building been equipped with a TMD, the peak displacement could have been reduced by 18-44%, potentially saving hundreds of lives.</p>
+        </div>
+        </section>
+
+        <section id="model" class="content-section">
+            <div class="section-inner">
+  <h2 class="section-title">Mathematical Model</h2>
+
+  <p class="section-text">The TMD system is modelled as a two-degree-of-freedom (2-DOF) mass-spring-damper system. Two coupled ordinary differential equations govern the motion of the primary structure and the damper mass.</p>
+
+  <h3 class="sim-title">Primary Mass (Structure)</h3>
+  <div class="equation-box">MX''(t) + KX'(t) − c{x'(t) − X'(t)} − k{x(t) − X(t)} = P(t)</div>
+
+  <h3 class="sim-title">Secondary Mass (Damper)</h3>
+  <div class="equation-box">mx''(t) + c{x'(t) − X'(t)} + k{x(t) − X(t)} = P(t)</div>
+
+  <h3 class="sim-title">Parameters</h3>
+  <div class="param-grid">
+    <div class="param-card"><p><span>M</span> = Primary mass (structure) = 1000 kg</p></div>
+    <div class="param-card"><p><span>m</span> = Secondary mass (damper) = 100 kg</p></div>
+    <div class="param-card"><p><span>K</span> = Primary spring stiffness = 20000 N/m</p></div>
+    <div class="param-card"><p><span>k</span> = Secondary spring stiffness = 5000 N/m</p></div>
+    <div class="param-card"><p><span>c</span> = Damping coefficient = 1000 Ns/m</p></div>
+    <div class="param-card"><p><span>P(t)</span> = External force = 500·sin(2t) N</p></div>
+  </div>
+            </div>
+</section>
+
+        <section id="simulations" class="content-section">
+            <div class="section-inner">
+            <h2 class="section-title">Figure Replication & Simulations</h2>
+            <h3 class="sim-title">Figure 2 — Frequency Response</h3>
+            <p class="section-text">This graph shows how the building responds to different earthquake frequencies. Without a TMD, a massive resonance spike appears. With a TMD, that spike is split and reduced.</p>
+            <canvas id="freqChart"></canvas>
+
+            <h3 class="sim-title">Figure 3 — Time Response</h3>
+            <p class="section-text">This graph shows the motion of both the primary structure and the TMD over time when subjected to a sinusoidal earthquake force of 500·sin(2t). The damper oscillates in opposition to the structure, absorbing its energy.</p>
+            <canvas id="timeChart"></canvas>
+
+            <h3 class="sim-title">Figure 4 — Effect of TMD on Structural Response</h3>
+            <p class="section-text">This graph compares the displacement of the structure with and without the TMD over time. The TMD significantly reduces the amplitude of oscillation.</p>
+            <canvas id="effectChart"></canvas>
+
+            <h3 class="sim-title">Original Simulation 1 — Mass Ratio Effect</h3>
+            <p class="section-text">Adjust the mass ratio to see how the size of the TMD affects the frequency response. A larger TMD mass splits the resonance peak further and reduces amplitude more effectively.</p>
+            <div class="slider-container">
+                <label class="slider-label">Mass Ratio (m/M): <span id="massRatioValue">0.1</span></label>
+                <input type="range" id="massRatioSlider" min="0.01" max="0.3" step="0.01" value="0.1">
+            </div>
+            <canvas id="massRatioChart"></canvas>
+
+            <h3 class="sim-title">Original Simulation 2 — Damping Effect</h3>
+            <p class="section-text">Adjust the damping coefficient to see how damping affects the structural response over time. Too little damping causes large oscillations. Too much makes the TMD ineffective.</p>
+            <div class="slider-container">
+                <label class="slider-label">Damping Coefficient (c): <span id="dampingValue">1000</span></label>
+                <input type="range" id="dampingSlider" min="100" max="5000" step="100" value="1000">
+            </div>
+            <canvas id="dampingChart"></canvas>
+            </div>
+        </section>
+
+        <section id="sensitivity" class="content-section">
+            <div class="section-inner">
+            <h2 class="section-title">Sensitivity Analysis</h2>
+            <p class="section-text">When a building's stiffness changes due to material degradation or damage, the TMD can become detuned — losing its effectiveness. This simulation shows how structural stiffness drift from -20% to +20% affects the system's response.</p>
+            <div class="slider-container">
+                <label class="slider-label">Stiffness Drift: <span id="stiffnessValue">0</span>%</label>
+                <input type="range" id="stiffnessSlider" min="-20" max="20" step="1" value="0">
+            </div>
+            <canvas id="sensitivityChart"></canvas>
+            </div>
+        </section>
+
+        <section id="team" class="content-section">
+  <div class="section-inner">
+    <h2 class="section-title">Our Team</h2>
+    
+
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="images/manuela.jpg" alt="Manuela Ama Ntow" class="team-photo">
+        <h3 class="team-name">Manuela Ama Ntow</h3>
+        <p class="team-id">Student ID: 46902028</p>
+      </div>
+      <div class="team-card">
+        <img src="images/nii.jpg" alt="Nii Ayitey Amoah" class="team-photo">
+        <h3 class="team-name">Nii Ayitey Amoah</h3>
+        <p class="team-id">Student ID: 47042028</p>
+      </div>
+      <div class="team-card">
+        <img src="images/gervais.jpg" alt="Gervais Mboninukda" class="team-photo">
+        <h3 class="team-name">Gervais Mboninukda</h3>
+        <p class="team-id">Student ID: 48772028</p>
+      </div>
+      <div class="team-card team-card-bottom">
+        <img src="images/pankwa.jpg" alt="Pankwa Wuni" class="team-photo">
+        <h3 class="team-name">Pankwa Wuni</h3>
+        <p class="team-id">Student ID: 30752028</p>
+      </div>
+      <div class="team-card team-card-bottom">
+        <img src="images/jason.jpg" alt="Jason Amartei Brocke" class="team-photo">
+        <h3 class="team-name">Jason Amartei Brocke</h3>
+        <p class="team-id">Student ID: 77112028</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <img src="images/ashesi-logo.jpg" alt="Ashesi University" class="footer-logo">
+  <p class="footer-text">Department of Engineering - Ashesi University</p>
+  <p class="footer-text">MATH251: Differential Equations and Numerical Methods</p>
+  <p class="footer-text">Instructors: Selasi Ocloo & Eugene Adjei | Cohort B</p>
+</footer>
+        <script src="script.js"></script>
+    </body>
+</html>
